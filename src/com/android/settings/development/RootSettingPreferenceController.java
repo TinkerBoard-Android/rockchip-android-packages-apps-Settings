@@ -30,6 +30,8 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
+import android.util.Log;
+
 public class RootSettingPreferenceController extends DeveloperOptionsPreferenceController
         implements Preference.OnPreferenceChangeListener, LifecycleObserver, OnResume, OnPause,
         PreferenceControllerMixin {
@@ -79,15 +81,18 @@ public class RootSettingPreferenceController extends DeveloperOptionsPreferenceC
     public void updateState(Preference preference) {
         String rootSettingMode = SystemProperties.get("persist.root_enable.mode", "false");
 
-	boolean isChecked = "true".equals(rootSettingMode);
-	mPreference.setChecked(isChecked);
+        boolean isChecked = "true".equals(rootSettingMode);
+        Log.i(TAG, "updateState:" + rootSettingMode);
+        mPreference.setChecked(isChecked);
     }
 
     @Override
     public void onResume() {
+        Log.i(TAG, "onResume ");
         if (mPreference == null) {
             return;
         }
+        updateState(mPreference);
     }
 
     @Override
