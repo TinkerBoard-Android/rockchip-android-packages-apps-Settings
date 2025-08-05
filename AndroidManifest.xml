@@ -5666,6 +5666,27 @@
                 android:value="@string/menu_key_system"/>
         </activity>
 
+        <!-- ==========rk code start========== -->
+        <!-- HDMI -->
+        <activity
+            android:name="Settings$HdmiSettingsActivity"
+            android:label="@string/hdmi_settings"
+            android:taskAffinity=""
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.VOICE_LAUNCH" />
+                <category android:name="com.android.settings.SHORTCUT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                android:value="com.android.settings.rockchip.hdmi.HdmiSettings" />
+            <meta-data android:name="com.android.settings.PRIMARY_PROFILE_CONTROLLED"
+                android:value="true" />
+        </activity>
+        <activity android:name="com.android.settings.rockchip.hdmi.ScreenScaleActivity"/>
+        <!-- ==========rk code end========== -->
+
         <!-- This is the longest AndroidManifest.xml ever. -->
     </application>
 </manifest>

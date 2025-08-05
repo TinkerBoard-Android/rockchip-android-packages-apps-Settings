@@ -217,6 +217,10 @@ import com.android.settings.wifi.p2p.WifiP2pSettings;
 import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2;
 import com.android.settings.wifi.tether.WifiTetherSettings;
 
+//----------rk code start----------
+import com.android.settings.rockchip.hdmi.HdmiSettings;
+//----------rk code end----------
+
 public class SettingsGateway {
 
     /**
@@ -360,6 +364,11 @@ public class SettingsGateway {
             ManageDomainUrls.class.getName(),
             AutomaticStorageManagerSettings.class.getName(),
             StorageDashboardFragment.class.getName(),
+
+            //----------rk code start----------
+            HdmiSettings.class.getName(),
+            //----------rk code end----------
+
             SystemDashboardFragment.class.getName(),
             NetworkDashboardFragment.class.getName(),
             ConnectedDeviceDashboardFragment.class.getName(),
@@ -432,6 +441,12 @@ public class SettingsGateway {
             Settings.DisplaySettingsActivity.class.getName(),
             Settings.SoundSettingsActivity.class.getName(),
             Settings.StorageDashboardActivity.class.getName(),
+
+            //----------rk code start----------
+            // Home page > Display
+            Settings.HdmiSettingsActivity.class.getName(),
+            //----------rk code end----------
+
             Settings.PowerUsageSummaryActivity.class.getName(),
             Settings.PowerUsageAdvancedActivity.class.getName(),
             Settings.AccountDashboardActivity.class.getName(),

@@ -80,6 +80,9 @@ import com.google.android.setupcompat.util.WizardManagerHelper;
 import java.util.ArrayList;
 import java.util.List;
 
+//----------rk code start----------
+import com.android.settings.rockchip.hdmi.HdmiSettings;
+//----------rk code end----------
 
 public class SettingsActivity extends SettingsBaseActivity
         implements PreferenceManager.OnPreferenceTreeClickListener,
@@ -793,6 +796,13 @@ public class SettingsActivity extends SettingsBaseActivity
                         Settings.WifiDisplaySettingsActivity.class.getName()),
                 WifiDisplaySettings.isAvailable(this), isAdmin)
                 || somethingChanged;
+
+        //----------rk code start----------
+        somethingChanged = setTileEnabled(changedList, new ComponentName(packageName,
+                        Settings.HdmiSettingsActivity.class.getName()),
+                HdmiSettings.isAvailable(), isAdmin)
+                || somethingChanged;
+        //----------rk code end----------
 
         if (UserHandle.MU_ENABLED && !isAdmin) {
             // When on restricted users, disable all extra categories (but only the settings ones).
