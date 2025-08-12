@@ -81,6 +81,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 //----------rk code start----------
+import com.android.settings.rockchip.ethernet.EthernetSettings;
 import com.android.settings.rockchip.hdmi.HdmiSettings;
 //----------rk code end----------
 
@@ -801,6 +802,11 @@ public class SettingsActivity extends SettingsBaseActivity
         somethingChanged = setTileEnabled(changedList, new ComponentName(packageName,
                         Settings.HdmiSettingsActivity.class.getName()),
                 HdmiSettings.isAvailable(), isAdmin)
+                || somethingChanged;
+
+        somethingChanged = setTileEnabled(changedList, new ComponentName(packageName,
+                        Settings.EthernetSettingsActivity.class.getName()),
+                    EthernetSettings.isAvailable(), isAdmin)
                 || somethingChanged;
         //----------rk code end----------
 

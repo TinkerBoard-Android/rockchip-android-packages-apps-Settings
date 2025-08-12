@@ -218,6 +218,7 @@ import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSetting
 import com.android.settings.wifi.tether.WifiTetherSettings;
 
 //----------rk code start----------
+import com.android.settings.rockchip.ethernet.EthernetSettings;
 import com.android.settings.rockchip.hdmi.HdmiSettings;
 //----------rk code end----------
 
@@ -366,6 +367,7 @@ public class SettingsGateway {
             StorageDashboardFragment.class.getName(),
 
             //----------rk code start----------
+            EthernetSettings.class.getName(),
             HdmiSettings.class.getName(),
             //----------rk code end----------
 
