@@ -230,6 +230,15 @@
                   android:knownActivityEmbeddingCerts="@array/config_known_host_certs"
                   android:taskAffinity="com.android.settings.root" />
 
+        <!-- rk-code -->
+        <receiver android:name=".rk.SettingsHomepageReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.SETTINGS_HOME_REQUEST_FOCUS"/>
+            </intent-filter>
+        </receiver>
+        <!-- ======= -->
+
         <activity android:name=".Settings$CreateShortcutActivity"
                   android:exported="true"
                   android:label="@string/settings_shortcut">
@@ -730,6 +739,51 @@
         <service android:name=".wifi.tether.TetherService"
             android:exported="true"
             android:permission="android.permission.TETHER_PRIVILEGED" />
+
+        <service android:name=".display.SrTileService"
+            android:icon="@drawable/ic_settings_sr"
+            android:label="@string/sr_title"
+            android:subtitle="@string/sr_off"
+            android:exported="true"
+            android:enabled="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
+        <service android:name=".display.MemcTileService"
+            android:icon="@drawable/ic_settings_memc"
+            android:label="@string/memc_title"
+            android:subtitle="@string/memc_off"
+            android:exported="true"
+            android:enabled="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
+        <service android:name=".display.AipqTileService"
+            android:icon="@drawable/ic_settings_aipq"
+            android:label="@string/aipq_title"
+            android:subtitle="@string/memc_off"
+            android:exported="true"
+            android:enabled="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
 
         <activity android:name=".network.TetherProvisioningActivity"
             android:exported="true"
