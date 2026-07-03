@@ -23,11 +23,14 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ActivityInfo;
 import android.hardware.display.DisplayManager;
+import android.hardware.hdmi.HdmiControlManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
 import android.os.ServiceManager;
 import android.os.SystemProperties;
+import android.provider.Settings;
+import android.provider.Settings.Global;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.IWindowManager;
@@ -68,6 +71,7 @@ public class HdmiSettings extends SettingsPreferenceFragment
     private static final String KEY_AUX_CATEGORY = "aux_category";
     private static final String KEY_AUX_SCREEN_VH = "aux_screen_vh";
     private static final String KEY_AUX_SCREEN_VH_LIST = "aux_screen_vhlist";
+    private static final String KEY_HDMI_CEC_SWITCH = "hdmi_cec_switch";
     private final static String SYS_NODE_HDMI_STATUS =
             "/sys/devices/platform/display-subsystem/drm/card0/card0-HDMI-A-1/status";
     private final static String SYS_NODE_DP_STATUS =
@@ -96,6 +100,7 @@ public class HdmiSettings extends SettingsPreferenceFragment
     private String aux_switch_node = SYS_NODE_DP_STATUS;
 
     private ListPreference mSystemRotation;
+    private SwitchPreference mHdmiCecSwitch;
     private PreferenceCategory mAuxCategory;
     private CheckBoxPreference mAuxScreenVH;
     private ListPreference mAuxScreenVHList;
@@ -111,6 +116,9 @@ public class HdmiSettings extends SettingsPreferenceFragment
     private boolean mResume;
     private long mWaitDialogCountTime;
     private int mRotation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+    private SwitchPreference mHdmiCec;
+    private int mHdmiControlEnabled;
+    private HdmiControlManager mHdmiControlManager;
 
     private final String HDMI_ACTION = "android.intent.action.HDMI_PLUGGED";
     private final String DP_ACTION = "android.intent.action.DP_PLUGGED";
@@ -251,7 +259,8 @@ public class HdmiSettings extends SettingsPreferenceFragment
         super.onCreate(savedInstanceState);
         mContext = getActivity();
         mRotation = getActivity().getRequestedOrientation();
-        getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
+        mHdmiControlManager = mContext.getSystemService(HdmiControlManager.class);
+        //getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
         mDisplayManager = (DisplayManager) mContext.getSystemService(Context.DISPLAY_SERVICE);
         mWindowManager = IWindowManager.Stub.asInterface(
                 ServiceManager.getService(Context.WINDOW_SERVICE));
@@ -353,6 +362,17 @@ public class HdmiSettings extends SettingsPreferenceFragment
         } else {
             removePreference(KEY_SYSTEM_ROTATION);
         }//这边
+
+        //HDMI CEC
+        mHdmiControlEnabled = mHdmiControlManager.getHdmiCecEnabled();
+        mHdmiCec = (SwitchPreference) findPreference(KEY_HDMI_CEC_SWITCH);
+        if (mHdmiControlEnabled == 1) {
+            mHdmiCec.setChecked(true);
+        } else {
+            mHdmiCec.setChecked(false);
+        }
+        mHdmiCec.setOnPreferenceClickListener(this);
+
         int displayNumber = DrmDisplaySetting.getDisplayNumber();
         Log.v(TAG, "displayNumber=" + displayNumber);
         String[] connectorInfos = DrmDisplaySetting.getConnectorInfo();
@@ -407,7 +427,7 @@ public class HdmiSettings extends SettingsPreferenceFragment
             mDisplayInfoList.put(display, displayInfo);
         }
         sendUpdateStateMsg(ITEM_CONTROL.REFRESH_DISPLAY_STATUS_INFO, 0);
-                mAuxCategory = (PreferenceCategory) findPreference(KEY_AUX_CATEGORY);
+        mAuxCategory = (PreferenceCategory) findPreference(KEY_AUX_CATEGORY);
         mAuxScreenVH = (CheckBoxPreference) findPreference(KEY_AUX_SCREEN_VH);
         mAuxScreenVH.setChecked(SystemProperties.getBoolean("persist.sys.rotation.efull", false));
         mAuxScreenVH.setOnPreferenceChangeListener(this);
@@ -416,6 +436,17 @@ public class HdmiSettings extends SettingsPreferenceFragment
         mAuxScreenVHList.setOnPreferenceChangeListener(this);
         mAuxScreenVHList.setOnPreferenceClickListener(this);
         mAuxCategory.removePreference(mAuxScreenVHList);
+    }
+
+    public void UpdateHdmiCecValue() {
+        mHdmiControlEnabled = mHdmiControlManager.getHdmiCecEnabled();
+        if (mHdmiControlEnabled == 1) {
+            mHdmiControlManager.setHdmiCecEnabled(0);
+            Log.i(TAG, "Disable HDMI-CEC");
+        } else {
+            mHdmiControlManager.setHdmiCecEnabled(1);
+            Log.i(TAG, "Enable HDMI-CEC");
+        }
     }
 
     private void sendSwitchDeviceOffOnMsg(ITEM_CONTROL control, int status) {
@@ -639,6 +670,8 @@ public class HdmiSettings extends SettingsPreferenceFragment
         } else if (preference == mAuxScreenVHList) {
             String value = SystemProperties.get("persist.sys.rotation.einit", "0");
             mAuxScreenVHList.setValue(value);
+        } else if (preference == mHdmiCec) {
+            UpdateHdmiCecValue();
         }
         return true;
     }
