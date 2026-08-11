@@ -131,22 +131,26 @@
             Standard auto-rotation preference that will be shown when device state based
             auto-rotation settings are NOT available.
           -->
+        <!-- Removed auto-rotate entry from Display settings
         <SwitchPreferenceCompat
             android:key="auto_rotate"
             android:title="@string/accelerometer_title"
             settings:keywords="@string/keywords_auto_rotate"
             settings:controller="com.android.settings.display.AutoRotatePreferenceController"/>
+        -->
 
         <!--
             Auto-rotation preference that will be shown when device state based auto-rotation
             settings are available.
           -->
+        <!-- Removed auto-rotate entry from Display settings
         <Preference
             android:key="device_state_auto_rotate"
             android:title="@string/accelerometer_title"
             android:fragment="com.android.settings.display.DeviceStateAutoRotateDetailsFragment"
             settings:keywords="@string/keywords_auto_rotate"
             settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"/>
+        -->
 
         <Preference
             android:key="screen_resolution"
