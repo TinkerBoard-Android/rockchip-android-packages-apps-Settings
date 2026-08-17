@@ -94,6 +94,33 @@ public class DrmDisplaySetting {
         return manager.getCurrentDpyConnState(display);
     }
 
+    /**
+     * Returns true if a DSI/eDP internal panel is connected. Used to hide backlight-related
+     * settings (brightness level, adaptive brightness) on HDMI/DP-only devices.
+     * Fails open (returns true) when connector info is unavailable.
+     */
+    public static boolean isInternalPanelConnected() {
+        int displayNumber = getDisplayNumber();
+        String[] connectorInfos = getConnectorInfo();
+        if (connectorInfos == null || connectorInfos.length != displayNumber) {
+            return true;
+        }
+        for (int i = 0; i < displayNumber; i++) {
+            String[] fields = connectorInfos[i].split(",");
+            if (fields.length == 0) {
+                continue;
+            }
+            String type = fields[0].replace("type:", "");
+            String typeName = CONNECTOR_DISPLAY_NAME.get(type);
+            boolean isInternalPanel = DRM_MODE_CONNECTOR_DSI.equals(typeName)
+                    || DRM_MODE_CONNECTOR_eDP.equals(typeName);
+            if (isInternalPanel && DPY_STATUS_CONNECTED == getCurrentDpyConnState(i)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void updateDisplayModesInfo(DisplayInfo displayInfo) {
         int display = displayInfo.getDisplayNo();
         RkDisplayOutputManager manager = new RkDisplayOutputManager();

@@ -46,6 +46,7 @@ import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.PreferenceControllerMixin;
 import com.android.settings.core.SettingsBaseActivity;
+import com.android.settings.rockchip.hdmi.DrmDisplaySetting;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
@@ -112,7 +113,7 @@ public class BrightnessLevelPreferenceController extends BasePreferenceControlle
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        return DrmDisplaySetting.isInternalPanelConnected() ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 
     @Override

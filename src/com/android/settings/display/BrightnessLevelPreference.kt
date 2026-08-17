@@ -33,6 +33,7 @@ import com.android.settings.contract.KEY_BRIGHTNESS_LEVEL
 import com.android.settings.core.SettingsBaseActivity
 import com.android.settings.metrics.PreferenceActionMetricsProvider
 import com.android.settings.restriction.PreferenceRestrictionMixin
+import com.android.settings.rockchip.hdmi.DrmDisplaySetting
 import com.android.settingslib.RestrictedPreference
 import com.android.settingslib.datastore.AbstractKeyedDataObservable
 import com.android.settingslib.datastore.HandlerExecutor
@@ -44,6 +45,7 @@ import com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX
 import com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN
 import com.android.settingslib.display.BrightnessUtils.convertLinearToGammaFloat
 import com.android.settingslib.metadata.IntRangeValuePreference
+import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceChangeReason
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
@@ -60,8 +62,13 @@ class BrightnessLevelPreference :
     PreferenceBinding,
     PreferenceRestrictionMixin,
     PreferenceActionMetricsProvider,
+    PreferenceAvailabilityProvider,
     PreferenceSummaryProvider,
     Preference.OnPreferenceClickListener {
+
+    // Hide brightness control when the only active display output is HDMI/DP
+    // (no DSI/eDP internal panel connected); backlight control is not applicable there.
+    override fun isAvailable(context: Context) = DrmDisplaySetting.isInternalPanelConnected()
 
     override val key: String
         get() = KEY

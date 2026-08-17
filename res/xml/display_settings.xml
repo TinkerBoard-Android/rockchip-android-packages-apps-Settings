@@ -22,8 +22,10 @@
     settings:keywords="@string/keywords_display">
 
     <PreferenceCategory
+        android:key="brightness_category"
         android:title="@string/category_name_brightness"
-        android:order="-200">
+        android:order="-200"
+        settings:controller="com.android.settings.display.BrightnessCategoryPreferenceController">
 
         <com.android.settingslib.RestrictedPreference
             android:key="@string/preference_key_brightness_level"

@@ -88,10 +88,7 @@ class AutoBrightnessScreen :
     override val sensitivityLevel
         get() = SensitivityLevel.NO_SENSITIVITY
 
-    override fun isAvailable(context: Context) =
-        context.resources.getBoolean(
-            com.android.internal.R.bool.config_automatic_brightness_available
-        )
+    override fun isAvailable(context: Context) = false
 
     override fun isEnabled(context: Context) = super<PreferenceRestrictionMixin>.isEnabled(context)
 
