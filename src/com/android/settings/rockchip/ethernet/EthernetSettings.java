@@ -52,6 +52,9 @@ import java.net.Inet4Address;
 import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 /*for 5.0*/
 import android.net.EthernetManager;
@@ -248,9 +251,10 @@ public class EthernetSettings extends SettingsPreferenceFragment implements
         preferenceScreen.removeAll();
         clearEthInfoList();
         if (interfaces.size() > 0) {
+            String activeEth = getActiveEthIface(interfaces);
             for (EthernetInterface ethernetInterface : interfaces) {
                 String ifaceName = ethernetInterface.getId();
-                if (!TextUtils.isEmpty(ASSIGN_ETH) && !ASSIGN_ETH.equals(ifaceName)) {
+                if (!TextUtils.isEmpty(activeEth) && !activeEth.equals(ifaceName)) {
                     continue;
                 }
                 // Create Network interface Preference
@@ -309,6 +313,28 @@ public class EthernetSettings extends SettingsPreferenceFragment implements
                 mEthInfoList.put(ifaceName, new EthInfo());
             }
         }
+    }
+
+    /**
+     * Pick the interface to show: the first one whose link is up
+     * (/sys/class/net/<iface>/carrier == 1), otherwise fall back to ASSIGN_ETH.
+     */
+    private String getActiveEthIface(Collection<EthernetInterface> interfaces) {
+        for (EthernetInterface ethernetInterface : interfaces) {
+            String iface = ethernetInterface.getId();
+            if (TextUtils.isEmpty(iface)) {
+                continue;
+            }
+            try (BufferedReader reader = new BufferedReader(
+                    new FileReader("/sys/class/net/" + iface + "/carrier"))) {
+                if ("1".equals(reader.readLine())) {
+                    return iface;
+                }
+            } catch (IOException e) {
+                Log.e(TAG, "Could not read carrier status for interface " + iface);
+            }
+        }
+        return ASSIGN_ETH;
     }
 
     private Inet4Address getIPv4Address(String text) {
